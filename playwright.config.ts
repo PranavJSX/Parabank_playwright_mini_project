@@ -42,40 +42,18 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    // {
-    //   name: 'chromium',
-    //   use: { ...devices['Desktop Chrome'] },
-    // },
-
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
-
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
-
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
+    /* 1. Project for your Cucumber BDD Tests */
     {
-      name: 'Google Chrome',
+      name: 'BDD-Tests',
+      testDir: bddTestDir, // Points to your feature files compilation
       use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     },
+    {
+      name: 'Standard-Tests',
+      testDir: './tests', // Change this to wherever your .spec.ts files live
+      testMatch: ['**/*.spec.ts', '**/*.test.ts'], 
+      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+    }
   ],
 
   /* Run your local dev server before starting the tests */

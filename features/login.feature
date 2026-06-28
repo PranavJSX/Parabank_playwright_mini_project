@@ -13,3 +13,9 @@ Feature: User Login
         And I should see the Password Input field
         And the login button should be visible
         And the registration link should be available
+
+    @regression @loginTests
+    Scenario: Verify that clicking on the registration link redirects us to the registration page
+        When I click on the registration link
+        Then I should be redirected to the registration page url
+        And I should see the registration heading on the page

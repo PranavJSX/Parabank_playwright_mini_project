@@ -27,3 +27,21 @@ Then('the login button should be visible', async ({ loginPage }) => {
 Then('the registration link should be available', async ({ loginPage }) => {
   await expect(loginPage.registrationLink).toBeVisible();
 });
+
+
+// Scenario 3 Assertion Steps
+When('I click on the registration link', async ({ loginPage }) => {
+    await loginPage.registrationLink.click();
+});
+
+Then('I should be redirected to the registration page url', async ({ loginPage }) => {
+    const actualLink = await loginPage.currentUrl;
+    // Safe partial match to deal with dynamic session IDs
+    expect(actualLink).toContain('https://parabank.parasoft.com/parabank/register.htm');
+});
+
+Then('I should see the registration heading on the page', async ({ loginPage }) => {
+    // This assumes registrationHeading is a locator defined in your LoginPage or RegistrationPage object
+    await expect(loginPage.registrationHeading).toBeVisible();
+});
+
