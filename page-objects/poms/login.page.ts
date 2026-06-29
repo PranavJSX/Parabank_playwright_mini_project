@@ -31,6 +31,7 @@ export class LoginPage extends BasePage{
     readonly registrationLink: Locator;
     readonly rightPanel: Locator;
     readonly registrationHeading: Locator;
+    readonly errorMessage: Locator;
 
     //Registration page locators
     readonly registrationForm: Locator;
@@ -67,6 +68,7 @@ export class LoginPage extends BasePage{
     readonly loggedInDiv: Locator;
     readonly accountTable: Locator;
     readonly totalValue: Locator;
+    readonly logOutButton: Locator;
 
     constructor(readonly page:Page){
         super(page);
@@ -79,6 +81,7 @@ export class LoginPage extends BasePage{
         this.registrationLink = this.page.getByRole('link',{ name:'Register'});
         this.rightPanel = this.page.locator('#rightPanel');
         this.registrationHeading = this.rightPanel.locator('h1').first();
+        this.errorMessage = this.rightPanel.locator('.error').first();
 
         //Registration locators intializers
         this.registrationForm = this.page.locator('#customerForm');
@@ -114,7 +117,8 @@ export class LoginPage extends BasePage{
         //Logged In page Locator
         this.loggedInDiv = this.page.locator('#showOverview');
         this.accountTable = this.page.locator('#accountTable');
-        this.totalValue = this.page.locator('#accountTable tbody tr').filter({ hasText: 'Total' }).locator('b').last()
+        this.totalValue = this.page.locator('#accountTable tbody tr').filter({ hasText: 'Total' }).locator('b').last();
+        this.logOutButton = this.page.getByRole('link',{name:'Log Out'});
     }
 
     async open(){

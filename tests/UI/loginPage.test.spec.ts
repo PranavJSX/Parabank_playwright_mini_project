@@ -95,8 +95,9 @@ test.describe('Login Page Tests', {tag:['@regression','@loginPageTests']},() => 
         });
     });
 
-    test('User registration scenario test', {tag:['@regression','@registrationTests', '@positiveScenario']},async({loginPage}) => {
+    test('User registration and Login test', {tag:['@regression','@registrationTests', '@positiveScenario','@loginTests']}, async({loginPage}) => {
         let username = loginPage.getUsername();
+
         await test.step('Naigating to the registration page', async() => {
             await loginPage.registrationLink.click();
         });
@@ -123,21 +124,45 @@ test.describe('Login Page Tests', {tag:['@regression','@loginPageTests']},() => 
 
             await expect(loginPage.SuccessMessageText).toHaveText('Your account was created successfully. You are now logged in.');
         });
+
+        await test.step('Logging out of the account', async() => {
+            await loginPage.logOutButton.click();
+        });
+    
+
+        await test.step('Log in Process test', async() => {
+            await test.step('Logging in using the credentials', async() => {
+                await loginPage.fillFields(loginPage.usernameField,username);
+                await loginPage.fillFields(loginPage.passwordField,loginPage.password);
+                await loginPage.loginButton.click();
+            });
+
+            await test.step('Confirming user is loggedn in', async() => {
+                await expect(loginPage.loggedInDiv).toBeVisible();
+                await expect(loginPage.accountTable).toBeVisible();
+                await expect(loginPage.totalValue).toBeVisible();
+                let value = await loginPage.totalValue.textContent();
+                console.log(`Current Total Value: ${value}`);
+            });
+        });
     });
 
-    test('Log in Process tests', {tag:['@regression','@loginTests', '@positiveScenario']},async({loginPage}) => {
-        await test.step('Logging in using the credentials', async() => {
-            await loginPage.fillFields(loginPage.usernameField,loginPage.username);
+    test.describe('Login error tests', {tag:['@regression','@negativeScenario']}, async() => {
+
+        test('Verifying error when user does not enter username', async({loginPage}) => {
             await loginPage.fillFields(loginPage.passwordField,loginPage.password);
             await loginPage.loginButton.click();
+
+            await expect(loginPage.errorMessage).toBeVisible();
+            await expect(loginPage.errorMessage).toHaveText('Please enter a username and password.');
         });
 
-        await test.step('Confirming user is loggedn in', async() => {
-            await expect(loginPage.loggedInDiv).toBeVisible();
-            await expect(loginPage.accountTable).toBeVisible();
-            await expect(loginPage.totalValue).toBeVisible();
-            let value = await loginPage.totalValue.textContent();
-            console.log(`Current Total Value: ${value}`);
+        test('Verifying error when user does not enter password', async({loginPage}) => {
+            await loginPage.fillFields(loginPage.usernameField,loginPage.username);
+            await loginPage.loginButton.click();
+
+            await expect(loginPage.errorMessage).toBeVisible();
+            await expect(loginPage.errorMessage).toHaveText('Please enter a username and password.');
         });
     });
 })
