@@ -76,3 +76,14 @@ BDD Wrapper: playwright-bdd
 Language: TypeScript
 
 Design Patterns: Page Object Model (POM) alongside dependency-injecting Custom Fixtures
+
+Proof of Execution:
+
+### CLI Screenshot
+
+![alt text](image.png)
+
+### Playwright report screenshot
+
+![alt text](image-1.png)
+![alt text](image-2.png)
