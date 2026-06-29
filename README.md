@@ -77,7 +77,7 @@ Language: TypeScript
 
 Design Patterns: Page Object Model (POM) alongside dependency-injecting Custom Fixtures
 
-Proof of Execution:
+## Proof of Execution:
 
 ### CLI Screenshot
 
